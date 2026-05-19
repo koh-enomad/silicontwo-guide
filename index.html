@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>실리콘투 업무 가이드 — ENOMAD</title>
+<style>
+  :root {
+    --teal: #4A9BAF;
+    --teal-dark: #357A8F;
+    --teal-light: #E8F4F7;
+    --black: #111111;
+    --gray-700: #444444;
+    --gray-500: #777777;
+    --gray-300: #CCCCCC;
+    --gray-200: #E8E8E8;
+    --gray-100: #F5F5F5;
+    --white: #FFFFFF;
+    --warn-bg: #FFFBF0;
+    --warn-border: #E0B84A;
+    --warn-text: #6B4F00;
+    --danger-bg: #FFF5F5;
+    --danger-border: #D97070;
+    --danger-text: #7A0000;
+    --ok-bg: #F0FAF5;
+    --ok-border: #4A9BAF;
+    --ok-text: #1A5040;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--white);
+    color: var(--black);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    border-bottom: 1px solid var(--gray-300);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    position: sticky;
+    top: 0;
+    background: var(--white);
+    z-index: 100;
+  }
+  .nav-logo {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--teal);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .nav-logo span {
+    color: var(--black);
+    font-weight: 400;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    margin-left: 8px;
+    opacity: 0.45;
+  }
+  .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+  .nav-back {
+    font-size: 12px;
+    color: var(--gray-500);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.15s;
+  }
+  .nav-back:hover { color: var(--teal); }
+  .nav-edit-btn {
+    font-size: 12px;
+    padding: 5px 12px;
+    border: 1px solid var(--gray-300);
+    background: var(--white);
+    color: var(--gray-700);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .nav-edit-btn:hover { border-color: var(--teal); color: var(--teal); }
+
+  /* HERO */
+  .hero {
+    padding: 3.5rem 2rem 2.5rem;
+    max-width: 860px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .hero-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.8rem;
+  }
+  .hero h1 {
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+  }
+  .hero p {
+    font-size: 14px;
+    color: var(--gray-500);
+    line-height: 1.8;
+    max-width: 560px;
+  }
+  .hero-flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .flow-node {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 12px;
+    background: var(--gray-100);
+    color: var(--gray-700);
+    letter-spacing: 0.04em;
+  }
+  .flow-node.hl { background: var(--teal-light); color: var(--teal-dark); }
+  .flow-arrow { font-size: 12px; color: var(--gray-300); padding: 0 2px; }
+
+  /* LAYOUT */
+  .page-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+  }
+
+  /* WEEKDAY NAV */
+  .weekday-nav {
+    display: flex;
+    gap: 1px;
+    border-bottom: 1px solid var(--gray-200);
+    margin-top: 2rem;
+    overflow-x: auto;
+  }
+  .day-tab {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 10px 20px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: var(--gray-500);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    font-family: inherit;
+    white-space: nowrap;
+    transition: color 0.15s;
+  }
+  .day-tab:hover { color: var(--teal); }
+  .day-tab.active { color: var(--teal); border-bottom-color: var(--teal); }
+  .day-panel { display: none; }
+  .day-panel.active { display: block; }
+
+  /* SECTION */
+  .section {
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .section:last-child { border-bottom: none; }
+  .section-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    margin-bottom: 1.2rem;
+  }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 1px; }
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--gray-100);
+    cursor: pointer;
+    transition: background 0.12s;
+    user-select: none;
+  }
+  .checklist-item:hover { background: var(--teal-light); }
+  .checklist-item.done { opacity: 0.45; }
+  .checklist-item.done .item-text { text-decoration: line-through; }
+  .check-box {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid var(--gray-300);
+    border-radius: 2px;
+    margin-top: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: var(--teal);
+    background: var(--white);
+    transition: all 0.12s;
+  }
+  .checklist-item.done .check-box {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--white);
+  }
+  .item-text { font-size: 13.5px; color: var(--gray-700); line-height: 1.5; flex: 1; }
+  .item-badge {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 2px 7px;
+    background: var(--white);
+    color: var(--gray-500);
+    border: 1px solid var(--gray-300);
+    margin-top: 2px;
+  }
+  .item-badge.mia { background: var(--teal-light); color: var(--teal-dark); border-color: var(--teal-light); }
+  .item-badge.lax { background: #FFF4E0; color: #7A5000; border-color: #FFF4E0; }
+  .item-badge.both { background: var(--gray-200); color: var(--gray-700); border-color: var(--gray-200); }
+
+  /* TASK BLOCK (detail accordion) */
+  .task-block {
+    border: 1px solid var(--gray-200);
+    margin-bottom: 1px;
+  }
+  .task-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    user-select: none;
+    background: var(--white);
+    transition: background 0.12s;
+  }
+  .task-header:hover { background: var(--gray-100); }
+  .task-num {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--teal);
+    letter-spacing: 0.06em;
+    width: 24px;
+    padding-top: 1px;
+  }
+  .task-title { flex: 1; font-size: 14px; font-weight: 600; color: var(--black); line-height: 1.4; }
+  .task-sub { font-size: 12px; color: var(--gray-500); margin-top: 2px; font-weight: 400; }
+  .task-chevron {
+    font-size: 11px;
+    color: var(--gray-500);
+    transition: transform 0.2s;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+  .task-block.open .task-chevron { transform: rotate(180deg); }
+  .task-body {
+    display: none;
+    padding: 0 14px 14px 38px;
+    border-top: 1px solid var(--gray-100);
+  }
+  .task-block.open .task-body { display: block; }
+
+  /* STEPS inside task */
+  .steps { margin-top: 10px; display: flex; flex-direction: column; gap: 1px; }
+  .step {
+    display: flex;
+    gap: 10px;
+    padding: 8px 10px;
+    background: var(--gray-100);
+    font-size: 13px;
+    color: var(--gray-700);
+    line-height: 1.6;
+  }
+  .step-n {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--teal);
+    width: 16px;
+    padding-top: 3px;
+    letter-spacing: 0.04em;
+  }
+  .step strong { color: var(--black); }
+
+  /* NOTICE */
+  .notice {
+    padding: 9px 12px;
+    font-size: 13px;
+    line-height: 1.65;
+    margin: 10px 0;
+    border-left: 2px solid;
+    display: flex;
+    gap: 8px;
+  }
+  .notice .ico { flex-shrink: 0; }
+  .notice.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+  .notice.danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+  .notice.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+
+  /* TEMPLATE COPY BOX */
+  .copy-box {
+    background: var(--gray-100);
+    border: 1px solid var(--gray-200);
+    padding: 12px 14px;
+    margin: 10px 0;
+    font-size: 13px;
+    color: var(--gray-700);
+    line-height: 1.8;
+    white-space: pre-wrap;
+    position: relative;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 11px;
+    padding: 3px 10px;
+    border: 1px solid var(--gray-300);
+    background: var(--white);
+    color: var(--gray-700);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .copy-btn:hover { border-color: var(--teal); color: var(--teal); }
+
+  /* INFO TABLE */
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 10px;
+  }
+  .info-table th {
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--gray-300);
+  }
+  .info-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: 13px;
+    color: var(--gray-700);
+    vertical-align: top;
+  }
+  .info-table td:first-child { font-weight: 600; color: var(--black); width: 35%; }
+  .info-table tr:last-child td { border-bottom: none; }
+  .info-table a { color: var(--teal-dark); text-decoration: none; }
+  .info-table a:hover { text-decoration: underline; }
+
+  /* MEMO SECTION */
+  .memo-area {
+    width: 100%;
+    min-height: 120px;
+    padding: 10px 12px;
+    border: 1px solid var(--gray-200);
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--black);
+    line-height: 1.7;
+    resize: vertical;
+    outline: none;
+    background: var(--white);
+    transition: border-color 0.15s;
+  }
+  .memo-area:focus { border-color: var(--teal); }
+  .memo-save-btn {
+    margin-top: 6px;
+    padding: 6px 14px;
+    border: 1px solid var(--gray-300);
+    background: var(--white);
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    color: var(--gray-700);
+    transition: all 0.15s;
+  }
+  .memo-save-btn:hover { border-color: var(--teal); color: var(--teal); }
+  .memo-saved-msg { font-size: 11px; color: var(--teal); margin-left: 8px; opacity: 0; transition: opacity 0.3s; }
+
+  /* RESET BTN */
+  .reset-btn {
+    font-size: 11px;
+    color: var(--gray-500);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 0;
+    margin-left: auto;
+    display: block;
+    margin-bottom: 8px;
+    text-decoration: underline;
+  }
+  .reset-btn:hover { color: var(--teal); }
+
+  /* QUICK REF */
+  .quick-ref {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1px;
+    margin-top: 10px;
+  }
+  .qr-item {
+    padding: 12px 14px;
+    background: var(--gray-100);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .qr-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-500); }
+  .qr-val { font-size: 13px; color: var(--black); line-height: 1.5; }
+  .qr-val a { color: var(--teal-dark); text-decoration: none; }
+  .qr-val a:hover { text-decoration: underline; }
+
+  /* EMPTY PLACEHOLDER */
+  .placeholder {
+    padding: 1.5rem;
+    border: 1px dashed var(--gray-300);
+    text-align: center;
+    font-size: 13px;
+    color: var(--gray-500);
+    line-height: 1.8;
+  }
+  .placeholder .fill-hint {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 11px;
+    padding: 4px 12px;
+    border: 1px solid var(--gray-300);
+    cursor: pointer;
+    color: var(--gray-700);
+    transition: all 0.15s;
+    background: var(--white);
+  }
+  .placeholder .fill-hint:hover { border-color: var(--teal); color: var(--teal); }
+
+  /* TAGS */
+  .tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 2px 8px;
+    text-transform: uppercase;
+  }
+  .tag-mia { background: var(--teal-light); color: var(--teal-dark); }
+  .tag-lax { background: #FFF4E0; color: #7A5000; }
+  .tag-both { background: var(--gray-200); color: var(--gray-700); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--gray-100);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    font-size: 12px;
+    color: var(--gray-300);
+  }
+  footer strong { color: var(--teal); }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .hero { padding: 2.5rem 1rem 2rem; }
+    .page-wrap { padding: 0 1rem 3rem; }
+    .task-body { padding-left: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="https://koh-enomad.github.io/enomad-ai-lab/">ENOMAD <span>AI LAB</span></a>
+  <div class="nav-right">
+    <a class="nav-back" href="https://koh-enomad.github.io/enomad-ai-lab/">← 목록</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">실리콘투 · 중남미 CS · RMK 물류</div>
+  <h1>실리콘투 업무 가이드</h1>
+  <p>실리콘투 → 중남미 고객 화장품 물류 CS 업무 전 과정.<br>요일별 체크리스트와 세부 절차를 한 곳에서 확인합니다.</p>
+  <div class="hero-flow">
+    <span class="flow-node">실리콘투 발주</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-node hl">이노마드 CS</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-node">BNS / PR Express</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-node">항공 출고 (ICN)</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-node">LAX / MIA 도착</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-node">RMK 배송</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-node hl">청구서 발송</span>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+  <!-- WEEKDAY TABS -->
+  <div class="weekday-nav">
+    <button class="day-tab active" onclick="switchDay('mon', this)">월요일</button>
+    <button class="day-tab" onclick="switchDay('tue', this)">화요일</button>
+    <button class="day-tab" onclick="switchDay('wed', this)">수요일</button>
+    <button class="day-tab" onclick="switchDay('thu', this)">목요일</button>
+    <button class="day-tab" onclick="switchDay('fri', this)">금요일</button>
+    <button class="day-tab" onclick="switchDay('ref', this)">참고 정보</button>
+  </div>
+
+  <!-- ══ 월요일 ══ -->
+  <div class="day-panel active" id="panel-mon">
+    <div class="section">
+      <div class="section-title">월요일 체크리스트</div>
+      <button class="reset-btn" onclick="resetChecks('mon')">체크 초기화</button>
+      <ul class="checklist" id="checks-mon">
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">메일 · CS 수시 확인</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">지난 주 기적 처리 확인 → 기적 완료 건 크레이버에 BL 전송</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">BNS 톡방에 이번 주 스케줄 문의 → 스티커 메모에 기록</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">실리콘투 메일 오면 저장 (인보이스, 패킹리스트, 면장)</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">유한 시스템 등록 (E-Master · E-House)</span></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-title">세부 절차</div>
+
+      <div class="task-block">
+        <div class="task-header" onclick="toggleTask(this)">
+          <span class="task-num">01</span>
+          <div class="task-title-wrap">
+            <div class="task-title">기적 처리 확인 → 크레이버 BL 전송</div>
+            <div class="task-sub">지난 주 출고된 LAX · MIA 건 모두 확인</div>
+          </div>
+          <span class="task-chevron">▼</span>
+        </div>
+        <div class="task-body">
+          <div class="steps">
+            <div class="step"><span class="step-n">1</span><div><a href="https://unipass.customs.go.kr/csp/index.do" target="_blank">유니패스</a> 접속 → 수출이행내역 → 수출면장번호 입력 후 조회</div></div>
+            <div class="step"><span class="step-n">2</span><div><strong>선기적완료여부 Y</strong> = 기적 완료 / <strong>N</strong> = 문제 있음 → 확인 필요</div></div>
+            <div class="step"><span class="step-n">3</span><div>기적 완료 확인 후 크레이버 건만 유한 시스템에서 BL 저장<br>유한 → 국제특송 → 비엘 → E-HOUSE 등록 → H.B/L에 인보이스 번호 입력</div></div>
+            <div class="step"><span class="step-n">4</span><div>상단 Print → H.B/L(A4) → PDF 저장<br>파일명: <strong>인보이스번호_손님이름</strong><br>저장 경로: MY BOX → 한국-LAX 항공 특송 → 크레이버(CRAVER) → 출고 날짜 폴더</div></div>
+            <div class="step"><span class="step-n">5</span><div>크레이버 담당자 메일 발송 (수신: sjs@cravercorp.com / 참조: ummasales@cravercorp.com)<br>BL 첨부 후 아래 양식 참고</div></div>
+          </div>
+          <div style="margin-top:10px; font-size:12px; color:var(--gray-500); font-weight:600; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px;">메일 양식</div>
+          <div class="copy-box" id="mail-craver">제목: [크레이버] 안녕하세요 이노마드 OOO입니다.(BL 첨부)
+수신: 크레이버 설지수님
+
+안녕하세요. 이노마드 OOO입니다.
+작주 진행 건 BL 첨부드립니다.
+
+감사합니다.<button class="copy-btn" onclick="copyBox('mail-craver', this)">복사</button></div>
+        </div>
+      </div>
+
+      <div class="task-block">
+        <div class="task-header" onclick="toggleTask(this)">
+          <span class="task-num">02</span>
+          <div class="task-title-wrap">
+            <div class="task-title">BNS 스케줄 문의</div>
+            <div class="task-sub">매주 월요일 — 이번 주 스케줄 확인</div>
+          </div>
+          <span class="task-chevron">▼</span>
+        </div>
+        <div class="task-body">
+          <div class="steps">
+            <div class="step"><span class="step-n">1</span><div>BNS 단톡방에 이번 주 스케줄 문의</div></div>
+            <div class="step"><span class="step-n">2</span><div>스케줄 오면 스티커 메모에 복붙 보관<br>예) 994-3518 8274 KJ286/09 23:30 - 19:15 (ICN-LAX)</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-block">
+        <div class="task-header" onclick="toggleTask(this)">
+          <span class="task-num">03</span>
+          <div class="task-title-wrap">
+            <div class="task-title">실리콘투 메일 저장 및 유한 시스템 등록</div>
+            <div class="task-sub">월·화·목 공통 업무</div>
+          </div>
+          <span class="task-chevron">▼</span>
+        </div>
+        <div class="task-body">
+          <div class="notice warn"><span class="ico">⚠</span><span>@siliconii.net 에서 오는 메일 확인. 수신 즉시 "확인했습니다. 감사합니다." 답장 필수</span></div>
+          <div class="steps">
+            <div class="step"><span class="step-n">1</span><div><strong>파일 저장</strong> — MIA PLT / MIA BOX / LAX PLT / LAX BOX 별 구분하여 저장<br>인보이스: <code>인보이스번호_손님이름</code> / 패킹리스트: <code>인보이스번호P_손님이름</code> / 면장: <code>인보이스번호_손님이름</code></div></div>
+            <div class="step"><span class="step-n">2</span><div>[RMK_Michael발송] 시트 → [INVOICE] 노란색 표시, [면장] 'O' 표시 후 노란색</div></div>
+            <div class="step"><span class="step-n">3</span><div><strong>E-Master 생성</strong> — 유한 → 국제특송 → 비엘 → E-Master 등록<br>빌번호: ICNLAX(MIA)출고년월일-01 / 콘솔사: BNS / 파트너: RMK / 운송구분: AIR CARGO</div></div>
+            <div class="step"><span class="step-n">4</span><div><strong>E-House 등록</strong> — 유한 → 국제특송 → 비엘 → E-House 등록<br>H.B/L: 인보이스번호 / 송화인: 실리콘투 등 / 수화인: RMK 중남미 취합 출고 건 NAME 확인</div></div>
+          </div>
+          <div class="notice warn"><span class="ico">⚠</span><div>패킹리스트 SHIP TO or Consignee 주소와 시스템 주소 <strong>반드시 일치 확인</strong>. 불일치 시 손님께 CS 보낼 때 주소 확인 요청</div></div>
+          <div style="margin-top:8px; font-size:12px; color:var(--gray-500);">E-House 등록 주요 설정값</div>
+          <table class="info-table">
+            <tr><td>품목구분</td><td>화물</td></tr>
+            <tr><td>운송구분</td><td>후불</td></tr>
+            <tr><td>운임</td><td>0</td></tr>
+            <tr><td>중량</td><td>총 중량 (소수점 무조건 올림)</td></tr>
+            <tr><td>비고사항</td><td>PLT 또는 BOX 기입. 인보이스 여러 개면 전부 기입</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 화요일 ══ -->
+  <div class="day-panel" id="panel-tue">
+    <div class="section">
+      <div class="section-title">화요일 체크리스트</div>
+      <button class="reset-btn" onclick="resetChecks('tue')">체크 초기화</button>
+      <ul class="checklist" id="checks-tue">
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">메일 · CS 수시 확인</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">실리콘투 메일 저장 (인보이스, 패킹리스트, 면장)</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">유한 시스템 등록 (E-Master · E-House)</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">출고 사진 오면 → 사이즈표 만들어 BNS 전송</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">메니페스트 · POD 확인 작업</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">LAX BATCH FILE 만들기</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">청구서 작성 (MIA PLT / MIA BOX / LAX PLT / LAX BOX)</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">면장 정리</span></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-title">세부 절차</div>
+
+      <div class="task-block">
+        <div class="task-header" onclick="toggleTask(this)">
+          <span class="task-num">01</span>
+          <div class="task-title-wrap">
+            <div class="task-title">사이즈표 만들어 BNS 전송</div>
+            <div class="task-sub">실리콘투 단톡방 출고 전 사진 수신 후 진행</div>
+          </div>
+          <span class="task-chevron">▼</span>
+        </div>
+        <div class="task-body">
+          <div class="steps">
+            <div class="step"><span class="step-n">1</span><div>실리콘투 단톡방에 출고 전 사진 오면 → "안녕하세요. 감사합니다!" 답장</div></div>
+            <div class="step"><span class="step-n">2</span><div>매뉴얼 폴더 [SIZE] 엑셀 열기 → MIA 표부터 C2열 출고 날짜 수정</div></div>
+            <div class="step"><span class="step-n">3</span><div><strong>PLT 기입</strong> — 손님명 · INV · SIZE(110×110×높이) · V.WT(가로×세로×높이÷6000) · G/WT · 구분: 단독</div></div>
+            <div class="step"><span class="step-n">4</span><div><strong>BOX 기입</strong> — 손님명: 합포장 · INV · SIZE(사진 확인) · V.WT 수식 · G/WT · 구분: 배터리O면 ELI</div></div>
+            <div class="step"><span class="step-n">5</span><div>LAX 표도 동일 작업. TOTAL V.WT · G/WT 합계 확인</div></div>
+            <div class="step"><span class="step-n">6</span><div>BNS 단톡방에 MIA · LAX 각각 엑셀 복사 후 사진 첨부<br>"안녕하세요. 금일 출고 건 디테일 드립니다." 전송</div></div>
+            <div class="step"><span class="step-n">7</span><div>출고 완료 사진 오면 → BNS 단톡방에 공유<br>"출고 완료 했으며 사진 전달 드립니다!" 전송</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-block">
+        <div class="task-header" onclick="toggleTask(this)">
+          <span class="task-num">02</span>
+          <div class="task-title-wrap">
+            <div class="task-title">메니페스트 · POD 확인</div>
+            <div class="task-sub">유한 E-B/L List에서 진행</div>
+          </div>
+          <span class="task-chevron">▼</span>
+        </div>
+        <div class="task-body">
+          <div class="steps">
+            <div class="step"><span class="step-n">1</span><div>유한 → 국제특송 → 비엘 → E-B/L List → 출고 날짜 포함 기간 설정 → 돋보기 클릭</div></div>
+            <div class="step"><span class="step-n">2</span><div>해당 마스터 비엘 체크 → [M/F출력] → [Print] → MANIFEST 확인</div></div>
+            <div class="step"><span class="step-n">3</span><div>No 1부터 순서대로 확인: <strong>BILL No · SHIPPER · CONSIGNEE · PCS · W/T · DESCRIPTION · RMK(비고)</strong> 패킹리스트와 대조</div></div>
+            <div class="step"><span class="step-n">4</span><div>POD 확인: 마스터 비엘 클릭 → 하우스 비엘 전체 체크 → Print H.B/L(A4)<br>인보이스 번호 · 수량 · PLT(PT) · BOX(BX) 확인</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-block">
+        <div class="task-header" onclick="toggleTask(this)">
+          <span class="task-num">03</span>
+          <div class="task-title-wrap">
+            <div class="task-title">LAX BATCH FILE 만들기</div>
+            <div class="task-sub">매뉴얼 폴더 [BATCH FILE 수식] 사용</div>
+          </div>
+          <span class="task-chevron">▼</span>
+        </div>
+        <div class="task-body">
+          <div class="steps">
+            <div class="step"><span class="step-n">1</span><div>[BATCH FILE 수식] 열기 → [COMPANY] 기존 값 전체 삭제</div></div>
+            <div class="step"><span class="step-n">2</span><div>[COMPANY]에 손님 이름을 박스 개수 당 반복 입력 (5박스면 5번)</div></div>
+            <div class="step"><span class="step-n">3</span><div>각 패킹리스트 박스별 Weight(KGS) · Length · Width · Height(CM) 입력 → 파운드·인치 자동 변환 확인</div></div>
+            <div class="step"><span class="step-n">4</span><div>[0319 BATCH FILE] 복사 → 출고 날짜 폴더 LAX 안에 붙여넣기 → 날짜 수정 후 열기</div></div>
+            <div class="step"><span class="step-n">5</span><div>[BATCH FILE 수식] C~L열 복사 → [BATCH FILE] A2에 <strong>값만 붙여넣기</strong></div></div>
+            <div class="step"><span class="step-n">6</span><div>[BATCH FILE 수식] S~V열 복사 → [BATCH FILE] P2에 <strong>값만 붙여넣기</strong></div></div>
+            <div class="step"><span class="step-n">7</span><div>AG열 Reference 1 — 인보이스 번호를 박스 개수 당 반복 입력 후 저장</div></div>
+          </div>
+          <div class="notice warn"><span class="ico">⚠</span><span>자동 생성 안 될 경우: [LAX 내역 정리] → [LAX 고객 정리] 시트 → 손님 이름 검색 → E열 주소를 GPT에 붙여 UPS 주소로 나눠달라 요청 → K~O열에 입력</span></div>
+        </div>
+      </div>
+
+      <div class="task-block">
+        <div class="task-header" onclick="toggleTask(this)">
+          <span class="task-num">04</span>
+          <div class="task-title-wrap">
+            <div class="task-title">청구서 작성</div>
+            <div class="task-sub">MIA PLT · MIA BOX · LAX PLT · LAX BOX 4종</div>
+          </div>
+          <span class="task-chevron">▼</span>
+        </div>
+        <div class="task-body">
+          <div class="notice ok"><span class="ico">✓</span><span>화요일 출고 → 목·금 스케줄 / 목요일 출고 → 토·일 스케줄로 청구서 양식 4개 모두 수정</span></div>
+
+          <div style="margin-top:12px; font-size:12px; font-weight:700; color:var(--gray-500); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">배송비 기준표</div>
+          <table class="info-table">
+            <thead><tr><th>구분</th><th>조건</th><th>금액 / 방법</th></tr></thead>
+            <tbody>
+              <tr><td>MIA PLT</td><td>MIA 100불 범위 내</td><td>$100 고정</td></tr>
+              <tr><td>MIA PLT</td><td>범위 외</td><td>LTL 견적 (arcb.com) → ×1.1 + $50 → 올림</td></tr>
+              <tr><td>MIA BOX</td><td>MIA 100불 범위 내</td><td>$100 고정</td></tr>
+              <tr><td>MIA BOX</td><td>범위 외</td><td>UPS 견적 → ×1.4 + 박스당 $16 → 올림</td></tr>
+              <tr><td>LAX PLT</td><td>CA 900으로 시작</td><td>1PLT $100 / 2~8PLT $150 / 9~12PLT $350 → LOCAL TRUCKING FEE</td></tr>
+              <tr><td>LAX PLT</td><td>그 외</td><td>LTL 견적 → ×1.1 + $50 → 올림</td></tr>
+              <tr><td>LAX BOX</td><td>CA 900으로 시작</td><td>1박스 $25 + 추가 박스당 $10 → LOCAL TRUCKING FEE</td></tr>
+              <tr><td>LAX BOX</td><td>그 외</td><td>BATCH FILE 후 UPS 견적 → ×1.4 + 박스당 $16 → 올림</td></tr>
+            </tbody>
+          </table>
+
+          <div style="margin-top:12px; font-size:12px; font-weight:700; color:var(--gray-500); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">특이 고객 처리</div>
+          <table class="info-table">
+            <thead><tr><th>케이스</th><th>처리 방법</th></tr></thead>
+            <tbody>
+              <tr><td>픽업 고객</td><td>청구서 ⑥ 비용 삭제 → ⑦ 'PICK UP' 기입</td></tr>
+              <tr><td>크레딧 고객</td><td>⑥ 위에 마이너스 금액 → 좌측 'CREDIT DISCOUNT'</td></tr>
+              <tr><td>추가 미지불</td><td>⑥ 위에 추가 금액 → 좌측 'PREVIOUS INVOICE BALANCE'</td></tr>
+              <tr><td>N&P Capital (LAX)</td><td>FREIGHT 비용 8.5로 수정</td></tr>
+              <tr><td>페이팔 수수료 제외</td><td>SUB TOTAL 밑 'PAYPAL FEES 4.7%' · 'TOTAL AMOUNT' 삭제</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="task-block">
+        <div class="task-header" onclick="toggleTask(this)">
+          <span class="task-num">05</span>
+          <div class="task-title-wrap">
+            <div class="task-title">면장 정리</div>
+            <div class="task-sub">MIA · LAX 수출면허내역 작성</div>
+          </div>
+          <span class="task-chevron">▼</span>
+        </div>
+        <div class="task-body">
+          <div class="steps">
+            <div class="step"><span class="step-n">1</span><div>매뉴얼 폴더 [MIA 수출면허내역] 복사 → 해당 날짜 면장 폴더에 붙여넣기 후 이름 수정</div></div>
+            <div class="step"><span class="step-n">2</span><div>MAWB NO. · DATE · 중량 · NO 항목 해당 스케줄로 수정</div></div>
+            <div class="step"><span class="step-n">3</span><div>면장 [5 신고번호] → 수출면장번호 / [46 총포장갯수] → 수량 · 구분 입력</div></div>
+          </div>
+          <div class="notice danger"><span class="ico">!</span><div><strong>PLT</strong>: 총포장갯수 수량 확인 + 신고인기재란 '동시포장' 문구 <u>없어야</u> 함<br><strong>BOX</strong>: 총포장갯수 '1(PG)' + 신고인기재란 '동시포장' 문구 <u>있어야</u> 함<br>잘못되면 관세사(위더스) 정정 요청 메일 발송</div></div>
+
+          <div style="margin-top:10px; font-size:12px; color:var(--gray-500); font-weight:600; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px;">위더스 관세사 정정 요청 메일</div>
+          <div class="copy-box" id="mail-withus">수신: withus@withuscustoms.com
+제목: 면장 수량 1(PG) 및 동시포장 기입 요청 MM/DD(위더스 관세사무소)
+
+수신: 위더스 관세사무소 남연규님
+
+안녕하세요 남연규님
+
+실리콘투 출고 건 중
+[정정해야 되는 신고 번호]
+
+면허 내역 확인 후 수량 1(PG) 및 동시포장 기입 요청드립니다.
+
+감사합니다.
+이노마드 OOO 드림<button class="copy-btn" onclick="copyBox('mail-withus', this)">복사</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 수요일 ══ -->
+  <div class="day-panel" id="panel-wed">
+    <div class="section">
+      <div class="section-title">수요일 체크리스트</div>
+      <button class="reset-btn" onclick="resetChecks('wed')">체크 초기화</button>
+      <ul class="checklist" id="checks-wed">
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">메일 · CS 수시 확인</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">전날 미작업 수행</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">실리콘투 메일 저장 (인보이스, 패킹리스트, 면장)</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">점심 후 청구서 손님께 발송</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">RMK 출고 내역 만들기</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">통관용 인패킹 초안 작성</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">오후 4시쯤 면장 보내기</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">BL 오면 통관용 인패킹 완성본 작성</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">PRE-ALERT 보내기</span></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-title">세부 절차</div>
+
+      <div class="task-block">
+        <div class="task-header" onclick="toggleTask(this)">
+          <span class="task-num">01</span>
+          <div class="task-title-wrap">
+            <div class="task-title">청구서 손님께 발송 (점심 후)</div>
+            <div class="task-sub">WhatsApp 또는 이메일 · SILICON2 진행 시트 업데이트</div>
+          </div>
+          <span class="task-chevron">▼</span>
+        </div>
+        <div class="task-body">
+          <div class="steps">
+            <div class="step"><span class="step-n">1</span><div>[SILICON2 진행] 시트 맨 밑에 이번 출고 건 추가<br>A: 출고날짜 / B: MIA·LAX / C: PLT·BOX / D: INVOICE / E: NAME / F: 국가 / G: 이미 있음(O)</div></div>
+            <div class="step"><span class="step-n">2</span><div>[NAME]으로 WhatsApp 검색 → 없으면 시트 Ctrl+F로 이메일 확인 → 없으면 신규 손님 연락 절차 진행</div></div>
+            <div class="step"><span class="step-n">3</span><div>청구서 PDF 첨부 후 발송</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-block">
+        <div class="task-header" onclick="toggleTask(this)">
+          <span class="task-num">02</span>
+          <div class="task-title-wrap">
+            <div class="task-title">통관용 인패킹 · PRE-ALERT</div>
+            <div class="task-sub">BL 수신 전 초안 → BL 수신 후 완성본</div>
+          </div>
+          <span class="task-chevron">▼</span>
+        </div>
+        <div class="task-body">
+          <div class="steps">
+            <div class="step"><span class="step-n">1</span><div>RMK 출고 내역 엑셀 작성</div></div>
+            <div class="step"><span class="step-n">2</span><div>통관용 인패킹 초안 작성</div></div>
+            <div class="step"><span class="step-n">3</span><div>오후 4시쯤 면장 발송</div></div>
+            <div class="step"><span class="step-n">4</span><div>BL 도착 후 통관용 인패킹 완성본 작성</div></div>
+            <div class="step"><span class="step-n">5</span><div>PRE-ALERT 발송</div></div>
+          </div>
+          <div class="placeholder">
+            이 섹션에 PRE-ALERT 양식 및 인패킹 작성 세부 절차를 추가하세요.
+            <br><span class="fill-hint" onclick="alert('담당자가 내용을 직접 추가해 주세요.')">+ 내용 추가 요청</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 목요일 ══ -->
+  <div class="day-panel" id="panel-thu">
+    <div class="section">
+      <div class="section-title">목요일 체크리스트</div>
+      <button class="reset-btn" onclick="resetChecks('thu')">체크 초기화</button>
+      <ul class="checklist" id="checks-thu">
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">메일 · CS 수시 확인</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">실리콘투 메일 저장 (인보이스, 패킹리스트, 면장)</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">유한 시스템 등록 (E-Master · E-House)</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">출고 사진 오면 → 사이즈표 만들어 BNS 전송</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">메니페스트 · POD 확인 작업</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">LAX BATCH FILE 만들기</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">청구서 작성 (MIA PLT / MIA BOX / LAX PLT / LAX BOX)</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">면장 정리</span></li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="section-title">세부 절차</div>
+      <div class="notice ok"><span class="ico">✓</span><span>화요일과 동일한 절차입니다. 화요일 탭의 세부 절차를 참고하세요.</span></div>
+    </div>
+  </div>
+
+  <!-- ══ 금요일 ══ -->
+  <div class="day-panel" id="panel-fri">
+    <div class="section">
+      <div class="section-title">금요일 체크리스트</div>
+      <button class="reset-btn" onclick="resetChecks('fri')">체크 초기화</button>
+      <ul class="checklist" id="checks-fri">
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">메일 · CS 수시 확인</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">전날 미작업 수행</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">실리콘투 메일 저장 (인보이스, 패킹리스트, 면장)</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">점심 후 청구서 손님께 발송</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">RMK 출고 내역 만들기</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">통관용 인패킹 초안 작성</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">오후 4시쯤 면장 보내기</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">BL 오면 통관용 인패킹 완성본 작성</span></li>
+        <li class="checklist-item" onclick="toggleCheck(this)"><span class="check-box"></span><span class="item-text">PRE-ALERT 보내기</span></li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="section-title">세부 절차</div>
+      <div class="notice ok"><span class="ico">✓</span><span>수요일과 동일한 절차입니다. 수요일 탭의 세부 절차를 참고하세요.</span></div>
+    </div>
+  </div>
+
+  <!-- ══ 참고 정보 ══ -->
+  <div class="day-panel" id="panel-ref">
+
+    <div class="section">
+      <div class="section-title">주요 연락처 · 계정</div>
+      <div class="quick-ref">
+        <div class="qr-item"><div class="qr-label">크레이버 담당자</div><div class="qr-val">설지수 — sjs@cravercorp.com<br>참조: ummasales@cravercorp.com</div></div>
+        <div class="qr-item"><div class="qr-label">위더스 관세사</div><div class="qr-val">남연규 — withus@withuscustoms.com</div></div>
+        <div class="qr-item"><div class="qr-label">LTL 견적 (arcb.com)</div><div class="qr-val">ID: PREXPRESS365@GMAIL.COM<br>PW: Goo●●●●!</div></div>
+        <div class="qr-item"><div class="qr-label">UPS 견적</div><div class="qr-val">ID: RMKSPACE<br>PW: Vld●●●●●●!</div></div>
+        <div class="qr-item"><div class="qr-label">MIA 창고 주소</div><div class="qr-val">11014 NW 33 ST. SUITE 109<br>ZIP: 33172</div></div>
+        <div class="qr-item"><div class="qr-label">유니패스</div><div class="qr-val"><a href="https://unipass.customs.go.kr/csp/index.do" target="_blank">unipass.customs.go.kr →</a></div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">견적 계산 기준</div>
+
+      <div class="task-block">
+        <div class="task-header" onclick="toggleTask(this)">
+          <span class="task-num">LTL</span>
+          <div class="task-title-wrap">
+            <div class="task-title">LTL 견적 내는 법 (arcb.com)</div>
+            <div class="task-sub">MIA PLT · LAX PLT 범위 외 고객</div>
+          </div>
+          <span class="task-chevron">▼</span>
+        </div>
+        <div class="task-body">
+          <div class="steps">
+            <div class="step"><span class="step-n">1</span><div><a href="https://arcb.com/apps/dashboard" target="_blank">arcb.com</a> 접속 → Rate Quote → LTL</div></div>
+            <div class="step"><span class="step-n">2</span><div>Origin: MIA면 33172 / 11014 NW 33 ST. SUITE 109, LAX면 기존 값 유지</div></div>
+            <div class="step"><span class="step-n">3</span><div>Destination: 패킹리스트 SHIP TO Zip 코드 · Street 주소 입력</div></div>
+            <div class="step"><span class="step-n">4</span><div>Handling Unit → Pallet / Count: PLT 수량 / Dimensions: 43L × 43W × 50H (고정)</div></div>
+            <div class="step"><span class="step-n">5</span><div>Weight: KG → LBS 변환값 입력 (cbm 계산법 엑셀 활용)</div></div>
+            <div class="step"><span class="step-n">6</span><div>거주지 여부 확인 (구글 스트리트뷰 or GPT): 거주지면 Residential Pickup + Liftgate-Ground Delivery 체크</div></div>
+            <div class="step"><span class="step-n">7</span><div>Get A Quote → 나온 금액 소수점 올림 + 10% + $50 → 소수점 올림 = <strong>최종 견적</strong></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-block">
+        <div class="task-header" onclick="toggleTask(this)">
+          <span class="task-num">UPS</span>
+          <div class="task-title-wrap">
+            <div class="task-title">UPS 견적 내는 법</div>
+            <div class="task-sub">MIA BOX · LAX BOX 범위 외 고객</div>
+          </div>
+          <span class="task-chevron">▼</span>
+        </div>
+        <div class="task-body">
+          <div class="steps">
+            <div class="step"><span class="step-n">1</span><div><a href="https://www.ups.com/kr/ko/home" target="_blank">ups.com</a> 접속 → ID: RMKSPACE / 발송 → 발송물 생성</div></div>
+            <div class="step"><span class="step-n">2</span><div>발송지: LAX면 [내 주소] PR 클릭, MIA면 'MIA' 입력 + 창고 주소</div></div>
+            <div class="step"><span class="step-n">3</span><div>도착지: 패킹리스트 SHIP TO 이름 · Street 주소 입력</div></div>
+            <div class="step"><span class="step-n">4</span><div>포장물 정보: 박스 1개 무게(LBS) · 사이즈(인치) 입력. 동일 박스면 수량 변경으로 처리</div></div>
+            <div class="step"><span class="step-n">5</span><div>[가장 적은 비용이 드는 서비스] 금액 소수점 올림 + 40% + 박스당 $16 → 소수점 올림 = <strong>최종 견적</strong></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">파일명 규칙</div>
+      <table class="info-table">
+        <thead><tr><th>서류 종류</th><th>파일명 양식</th></tr></thead>
+        <tbody>
+          <tr><td>인보이스</td><td>인보이스번호_손님이름</td></tr>
+          <tr><td>패킹리스트</td><td>인보이스번호P_손님이름</td></tr>
+          <tr><td>면장</td><td>인보이스번호_손님이름</td></tr>
+          <tr><td>BL (크레이버)</td><td>인보이스번호_손님이름</td></tr>
+          <tr><td>면허내역 (MIA)</td><td>MMDD MIA 수출면허내역</td></tr>
+          <tr><td>면허내역 (LAX)</td><td>MMDD LAX 수출면허내역</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-title">업무 메모</div>
+      <textarea class="memo-area" id="memoBox" placeholder="인수인계 사항, 특이 고객 노트, 임시 기록 등 자유롭게 작성하세요..."></textarea>
+      <div style="display:flex; align-items:center;">
+        <button class="memo-save-btn" onclick="saveMemo()">저장</button>
+        <span class="memo-saved-msg" id="memoSaved">저장됨</span>
+      </div>
+    </div>
+
+  </div><!-- /panel-ref -->
+
+</div><!-- /page-wrap -->
+
+<footer>
+  <strong>ENOMAD</strong> &nbsp;·&nbsp; 실리콘투 중남미 CS 업무 가이드 &nbsp;·&nbsp; 내부용
+</footer>
+
+<script>
+// ── DAY TABS ──
+function switchDay(day, btn) {
+  document.querySelectorAll('.day-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.day-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-' + day).classList.add('active');
+}
+
+// ── TASK ACCORDION ──
+function toggleTask(header) {
+  header.parentElement.classList.toggle('open');
+}
+
+// ── CHECKLIST ──
+function toggleCheck(item) {
+  item.classList.toggle('done');
+  const box = item.querySelector('.check-box');
+  box.textContent = item.classList.contains('done') ? '✓' : '';
+  saveChecks();
+}
+
+function saveChecks() {
+  const days = ['mon','tue','wed','thu','fri'];
+  days.forEach(day => {
+    const items = document.querySelectorAll('#checks-' + day + ' .checklist-item');
+    const state = Array.from(items).map(i => i.classList.contains('done'));
+    try { localStorage.setItem('checks_' + day, JSON.stringify(state)); } catch(e) {}
+  });
+}
+
+function loadChecks() {
+  const days = ['mon','tue','wed','thu','fri'];
+  days.forEach(day => {
+    try {
+      const saved = localStorage.getItem('checks_' + day);
+      if (!saved) return;
+      const state = JSON.parse(saved);
+      const items = document.querySelectorAll('#checks-' + day + ' .checklist-item');
+      items.forEach((item, i) => {
+        if (state[i]) {
+          item.classList.add('done');
+          item.querySelector('.check-box').textContent = '✓';
+        }
+      });
+    } catch(e) {}
+  });
+}
+
+function resetChecks(day) {
+  const items = document.querySelectorAll('#checks-' + day + ' .checklist-item');
+  items.forEach(item => {
+    item.classList.remove('done');
+    item.querySelector('.check-box').textContent = '';
+  });
+  try { localStorage.removeItem('checks_' + day); } catch(e) {}
+}
+
+// ── COPY BOX ──
+function copyBox(id, btn) {
+  const box = document.getElementById(id);
+  const text = box.textContent.replace('복사', '').trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '완료';
+    setTimeout(() => { btn.textContent = '복사'; }, 1500);
+  });
+}
+
+// ── MEMO ──
+function saveMemo() {
+  const val = document.getElementById('memoBox').value;
+  try { localStorage.setItem('enomad_s2_memo', val); } catch(e) {}
+  const msg = document.getElementById('memoSaved');
+  msg.style.opacity = '1';
+  setTimeout(() => { msg.style.opacity = '0'; }, 1500);
+}
+
+function loadMemo() {
+  try {
+    const val = localStorage.getItem('enomad_s2_memo');
+    if (val) document.getElementById('memoBox').value = val;
+  } catch(e) {}
+}
+
+// INIT
+loadChecks();
+loadMemo();
+</script>
+</body>
+</html>
